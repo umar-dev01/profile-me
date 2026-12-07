@@ -1175,6 +1175,26 @@ p:last-child {
 .footer ul a:hover {
   color: var(--accent);
 }
+.footer__wordmark {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: .12em;
+  width: 100vw;
+  height: clamp(6rem,16vw,14rem);
+  margin: clamp(2.5rem,6vw,5rem) calc(50% - 50vw) 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: clamp(3rem,17.5vw,16rem);
+  font-weight: 900;
+  line-height: .72;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.footer__wordmark-accent {
+  color: var(--accent);
+}
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;

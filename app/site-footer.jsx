@@ -28,8 +28,12 @@ export default function SiteFooter() {
             </ul>
           </div>
         </div>
+        <p className="footer__wordmark" aria-label="Umar Tech Dev">
+          <span>UMAR</span>{" "}
+          <span className="footer__wordmark-accent">TECH DEV</span>
+        </p>
         <div className="footer__bottom">
-          <span>© <span data-year>2026</span> Your Name. All rights reserved.</span>
+          <span>© <span data-year>2026</span> Umar Fazal. All rights reserved.</span>
           <span>Built with semantic HTML, CSS and vanilla JS.</span>
         </div>
       </div>
