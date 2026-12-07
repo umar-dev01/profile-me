@@ -1696,8 +1696,26 @@ p:last-child {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+  .hero-marquee__track {
+    animation-duration: 46s !important;
+    animation-iteration-count: infinite !important;
+  }
+  .hero-marquee__row--reverse .hero-marquee__track {
+    animation-duration: 54s !important;
+  }
   .mobile-menu {
+    transition-duration: .65s,.4s,0s !important;
+    transition-delay: 0s,0s,.65s !important;
+  }
+  .mobile-menu.is-open {
     transition-delay: 0s !important;
+  }
+  .mobile-menu__link,
+  .nav__toggle,
+  .nav__toggle span,
+  .nav__toggle span:before,
+  .nav__toggle span:after {
+    transition-duration: .4s !important;
   }
 }
 @media print {
