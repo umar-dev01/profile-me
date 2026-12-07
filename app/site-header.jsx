@@ -42,7 +42,10 @@ export default function SiteHeader() {
     if (!isOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) document.body.style.paddingRight = `${scrollbarWidth}px`;
     menuRef.current?.querySelector(".mobile-menu__link")?.focus();
 
     function handleKeyDown(event) {
@@ -70,6 +73,7 @@ export default function SiteHeader() {
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
@@ -82,7 +86,7 @@ export default function SiteHeader() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="nav">
+      <header className={`nav${isOpen ? " is-menu-open" : ""}`}>
         <div className="wrap nav__inner">
           <a className="brand" href="/" aria-label="Umar Fazal — Home">
             <span className="brand__logo" aria-hidden="true" />
@@ -113,9 +117,6 @@ export default function SiteHeader() {
           if (event.target === event.currentTarget) closeMenu();
         }}
       >
-        <button className="mobile-menu__close" type="button" aria-label="Close menu" onClick={closeMenu}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-        </button>
         <nav className="mobile-menu__nav" aria-label="Main navigation">
           <p className="mobile-menu__eyebrow">Explore</p>
           {links.map(([label, href, key, icon], index) => (
