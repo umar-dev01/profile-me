@@ -4,9 +4,8 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="footer__top">
           <div className="footer__brand">
-            <a className="brand" href="/">
-              <span className="brand__mark" aria-hidden="true">FS</span>
-              <span className="brand__name">Your Name<span className="brand__dot">.</span></span>
+            <a className="brand" href="/" aria-label="Umar Fazal — Home">
+              <span className="brand__logo" aria-hidden="true" />
             </a>
             <p>Full-stack developer building production-oriented web applications. Placeholder content — replace with your own details.</p>
           </div>
