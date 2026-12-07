@@ -1192,6 +1192,9 @@ p:last-child {
   letter-spacing: -.02em;
   white-space: nowrap;
 }
+.footer__wordmark > span {
+  transform: translateY(30%);
+}
 .footer__wordmark-accent {
   color: var(--accent);
 }
