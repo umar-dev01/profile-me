@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-Stack Developer — Portfolio</title>
+<meta name="description" content="Full-stack web developer building production-oriented applications with React, Next.js, Node.js, PostgreSQL and AI integrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html" aria-label="Home">
+      <span class="brand__mark" aria-hidden="true">FS</span>
+      <span class="brand__name">Your Name<span class="brand__dot">.</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="nav__link" href="about.html">About</a></li>
+        <li><a class="nav__link" href="projects.html">Projects</a></li>
+        <li><a class="nav__link" href="skills.html">Skills</a></li>
+        <li><a class="nav__link" href="experience.html">Experience</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm" href="resume.html">Résumé</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html" aria-current="page">Home <span>01</span></a>
+  <a href="about.html">About <span>02</span></a>
+  <a href="projects.html">Projects <span>03</span></a>
+  <a href="skills.html">Skills <span>04</span></a>
+  <a href="experience.html">Experience <span>05</span></a>
+  <a href="contact.html">Contact <span>06</span></a>
+  <a href="resume.html">Résumé <span>07</span></a>
+  <a class="btn btn--primary" href="contact.html">Start a conversation</a>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <p class="hero__status"><i aria-hidden="true"></i> Available for new work</p>
+          <h1>I build web products that hold up <em>in production</em>.</h1>
+          <p class="hero__lede">
+            Full-stack developer working across React and Next.js on the front,
+            Node.js and PostgreSQL behind it — with authentication, clean APIs and
+            AI features that earn their place in the product.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="projects.html">
+              View selected work
+              <svg class="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="contact.html">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="hero__aside" aria-label="At a glance">
+          <dl>
+            <div>
+              <dt>Focus</dt>
+              <dd>Full-stack product engineering — frontend, APIs, data, auth.</dd>
+            </div>
+            <div>
+              <dt>Core stack</dt>
+              <dd>React · Next.js · TypeScript · Node.js · PostgreSQL</dd>
+            </div>
+            <div>
+              <dt>Also working with</dt>
+              <dd>MongoDB · Supabase · JWT · OpenAI API · Railway</dd>
+            </div>
+            <div>
+              <dt>Based in</dt>
+              <dd>Pakistan — working remotely with distributed teams.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I DO -->
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">01 — What I do</p>
+        <h2 class="sec-title">Three things I do well, and do end to end.</h2>
+        <p class="sec-lede">
+          I work across the whole slice of a feature — the interface someone uses,
+          the API behind it, and the data it depends on. That means fewer handoffs
+          and fewer places for a product to break.
+        </p>
+      </div>
+
+      <ul class="rule-list reveal">
+        <li>
+          <span class="idx">A</span>
+          <div class="body">
+            <h3>Frontend experiences</h3>
+            <p>Responsive interfaces in React and Next.js with TypeScript and Tailwind — built as component systems, not one-off pages, so they stay consistent as a product grows.</p>
+          </div>
+          <span class="side">React · Next.js</span>
+        </li>
+        <li>
+          <span class="idx">B</span>
+          <div class="body">
+            <h3>Backend APIs &amp; data</h3>
+            <p>REST APIs in Node.js and Express, modelled against PostgreSQL or MongoDB, with validation, error handling and the boring reliability work that production actually needs.</p>
+          </div>
+          <span class="side">Node · Express · SQL</span>
+        </li>
+        <li>
+          <span class="idx">C</span>
+          <div class="body">
+            <h3>Auth &amp; AI integration</h3>
+            <p>JWT-based authentication and role-aware authorisation, plus OpenAI-powered features wired in where they solve a real problem rather than as a demo bolt-on.</p>
+          </div>
+          <span class="side">JWT · OpenAI</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SELECTED PROJECTS -->
+  <section class="section section--sunk">
+    <div class="wrap">
+      <div class="flex-between reveal" style="margin-bottom: clamp(2rem,4vw,3rem); align-items:flex-end;">
+        <div class="sec-head" style="margin-bottom:0;">
+          <p class="sec-index">02 — Selected work</p>
+          <h2 class="sec-title">A few things I've built.</h2>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="projects.html">All projects</a>
+      </div>
+
+      <div class="proj-grid reveal">
+
+        <article class="proj">
+          <div class="proj__thumb" aria-hidden="true">
+            <div class="mock">
+              <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span></div>
+              <div class="mock__row mock__row--w40"></div>
+              <div class="mock__panel">
+                <div class="mock__cell mock__cell--accent"></div>
+                <div class="mock__cell"></div>
+                <div class="mock__cell"></div>
+                <div class="mock__cell mock__cell--ochre"></div>
+              </div>
+            </div>
+          </div>
+          <div class="proj__body">
+            <div class="proj__meta"><span>Full-stack</span><span>2025</span></div>
+            <h3 class="proj__title">Operations dashboard</h3>
+            <p class="proj__desc">A role-based internal tool for tracking inventory, orders and staff activity, with server-side filtering and an audit trail on every change.</p>
+            <div class="tag-row">
+              <span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">JWT</span>
+            </div>
+            <div class="proj__foot">
+              <a class="proj__link" href="project.html?id=operations-dashboard">Read case study
+                <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj__thumb" aria-hidden="true">
+            <div class="mock">
+              <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span></div>
+              <div class="mock__row mock__row--w60"></div>
+              <div class="mock__panel" style="grid-template-columns:1fr;">
+                <div class="mock__cell mock__cell--accent" style="height:26px;"></div>
+                <div class="mock__cell"></div>
+                <div class="mock__cell"></div>
+              </div>
+            </div>
+          </div>
+          <div class="proj__body">
+            <div class="proj__meta"><span>AI integration</span><span>2025</span></div>
+            <h3 class="proj__title">Document assistant</h3>
+            <p class="proj__desc">Upload a document, ask questions about it. Chunked retrieval over embeddings with streamed answers and per-user document isolation.</p>
+            <div class="tag-row">
+              <span class="tag">Node.js</span><span class="tag">OpenAI API</span><span class="tag">Supabase</span>
+            </div>
+            <div class="proj__foot">
+              <a class="proj__link" href="project.html?id=document-assistant">Read case study
+                <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="proj__thumb" aria-hidden="true">
+            <div class="mock">
+              <div class="mock__bar"><span class="mock__dot"></span><span class="mock__dot"></span><span class="mock__dot"></span></div>
+              <div class="mock__row mock__row--w80"></div>
+              <div class="mock__panel">
+                <div class="mock__cell"></div>
+                <div class="mock__cell mock__cell--ochre"></div>
+                <div class="mock__cell mock__cell--accent"></div>
+                <div class="mock__cell"></div>
+              </div>
+            </div>
+          </div>
+          <div class="proj__body">
+            <div class="proj__meta"><span>Full-stack</span><span>2024</span></div>
+            <h3 class="proj__title">Booking platform</h3>
+            <p class="proj__desc">Scheduling with availability rules, conflict detection and email confirmation — built around a normalised schema rather than a spreadsheet.</p>
+            <div class="tag-row">
+              <span class="tag">React</span><span class="tag">Express</span><span class="tag">MongoDB</span>
+            </div>
+            <div class="proj__foot">
+              <a class="proj__link" href="project.html?id=booking-platform">Read case study
+                <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE OVERVIEW -->
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="sec-index">03 — Technical expertise</p>
+          <h2 class="sec-title" style="margin-top:0.75rem;">The stack I reach for, and why.</h2>
+          <p class="sec-lede" style="margin-top:1rem;">
+            I pick tools for the problem in front of me, but these are the ones I know
+            deeply enough to debug at 2am.
+          </p>
+          <a class="btn btn--ghost btn--sm mt-3" href="skills.html">Full skills breakdown</a>
+        </div>
+
+        <div class="reveal">
+          <div class="skill-groups" style="grid-template-columns:1fr 1fr;">
+            <div class="skill-group">
+              <div class="skill-group__head"><h3>Frontend</h3><span class="skill-group__count">05</span></div>
+              <ul class="skill-list">
+                <li>React.js</li><li>Next.js</li><li>TypeScript</li><li>JavaScript (ES2022+)</li><li>Tailwind CSS</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group__head"><h3>Backend</h3><span class="skill-group__count">04</span></div>
+              <ul class="skill-list">
+                <li>Node.js</li><li>Express.js</li><li>REST API design</li><li>Auth &amp; authorisation</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group__head"><h3>Data</h3><span class="skill-group__count">03</span></div>
+              <ul class="skill-list">
+                <li>PostgreSQL</li><li>MongoDB</li><li>Supabase</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <div class="skill-group__head"><h3>AI &amp; tooling</h3><span class="skill-group__count">04</span></div>
+              <ul class="skill-list">
+                <li>OpenAI API</li><li>Git &amp; GitHub</li><li>Railway</li><li>JWT</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE SNAPSHOT -->
+  <section class="section section--rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-index">04 — Experience</p>
+        <h2 class="sec-title">Where I've done the work.</h2>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-when"><strong>2024 — Present</strong>Full-time</div>
+          <div class="tl-body">
+            <h3 class="tl-role">Full-Stack Developer</h3>
+            <p class="tl-org">[Company name — placeholder]</p>
+            <ul>
+              <li>Build and maintain customer-facing features across a Next.js frontend and a Node.js API.</li>
+              <li>Design database schemas and migrations for PostgreSQL-backed services.</li>
+              <li>Implement JWT authentication and role-based access across internal tools.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when"><strong>2023 — 2024</strong>Contract</div>
+          <div class="tl-body">
+            <h3 class="tl-role">Frontend Developer</h3>
+            <p class="tl-org">[Client / studio — placeholder]</p>
+            <ul>
+              <li>Delivered responsive React interfaces from design files, with a shared component library.</li>
+              <li>Integrated REST APIs and handled loading, error and empty states properly.</li>
+            </ul>
+            <div class="tag-row"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
+          </div>
+        </div>
+      </div>
+
+      <a class="btn btn--ghost btn--sm mt-4" href="experience.html">Full experience</a>
+    </div>
+  </section>
+
+  <!-- CONTACT INVITATION -->
+  <section class="section section--sunk">
+    <div class="wrap wrap--narrow center reveal">
+      <p class="sec-index" style="justify-content:center;">05 — Contact</p>
+      <h2 class="sec-title" style="margin: 0.75rem auto 1rem; max-width: 18ch;">Have something worth building?</h2>
+      <p class="sec-lede" style="margin: 0 auto 2rem; text-align:center;">
+        I'm open to full-stack roles and focused project work. Tell me what you're
+        building and I'll tell you honestly whether I'm the right fit.
+      </p>
+      <div class="hero__cta" style="justify-content:center;">
+        <a class="btn btn--primary" href="contact.html">Send a message</a>
+        <a class="btn btn--ghost" href="resume.html">View résumé</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">FS</span>
+          <span class="brand__name">Your Name<span class="brand__dot">.</span></span>
+        </a>
+        <p>Full-stack developer building production-oriented web applications. Placeholder content — replace with your own details.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="experience.html">Experience</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="resume.html">Résumé</a></li>
+          <li><a href="#" rel="noopener">GitHub — placeholder</a></li>
+          <li><a href="#" rel="noopener">LinkedIn — placeholder</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> Your Name. All rights reserved.</span>
+      <span>Built with semantic HTML, CSS and vanilla JS.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
