@@ -26,14 +26,7 @@ export default function ProjectsContent() {
       
               <article className="proj" data-category="fullstack">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w40"></div>
-                    <div className="mock__panel">
-                      <div className="mock__cell mock__cell--accent"></div><div className="mock__cell"></div>
-                      <div className="mock__cell"></div><div className="mock__cell mock__cell--ochre"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/job-portal-dashboard.jpeg" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>Full-stack</span><span>2025</span></div>
@@ -50,14 +43,7 @@ export default function ProjectsContent() {
       
               <article className="proj" data-category="ai">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w60"></div>
-                    <div className="mock__panel" style={{gridTemplateColumns: "1fr"}}>
-                      <div className="mock__cell mock__cell--accent" style={{height: "26px"}}></div>
-                      <div className="mock__cell"></div><div className="mock__cell"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/frosch-bottle-scanning.png" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>AI integration</span><span>2025</span></div>
@@ -74,14 +60,7 @@ export default function ProjectsContent() {
       
               <article className="proj" data-category="fullstack">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w80"></div>
-                    <div className="mock__panel">
-                      <div className="mock__cell"></div><div className="mock__cell mock__cell--ochre"></div>
-                      <div className="mock__cell mock__cell--accent"></div><div className="mock__cell"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/cvat-data-annotation.png" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>Full-stack</span><span>2024</span></div>
@@ -98,14 +77,7 @@ export default function ProjectsContent() {
       
               <article className="proj" data-category="frontend">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w40"></div>
-                    <div className="mock__panel" style={{gridTemplateColumns: "1fr 1fr 1fr"}}>
-                      <div className="mock__cell mock__cell--accent"></div><div className="mock__cell"></div><div className="mock__cell"></div>
-                      <div className="mock__cell"></div><div className="mock__cell mock__cell--ochre"></div><div className="mock__cell"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/hekto-storefront.png" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>Frontend</span><span>2024</span></div>
@@ -122,14 +94,7 @@ export default function ProjectsContent() {
       
               <article className="proj" data-category="ai">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w60"></div>
-                    <div className="mock__panel">
-                      <div className="mock__cell mock__cell--ochre"></div><div className="mock__cell"></div>
-                      <div className="mock__cell mock__cell--accent"></div><div className="mock__cell"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/video-downloader.jpeg" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>AI integration</span><span>2024</span></div>

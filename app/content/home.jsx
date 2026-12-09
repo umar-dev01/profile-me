@@ -1,3 +1,48 @@
+const customSkillGlyphs = {
+  api: (
+    <>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+    </>
+  ),
+  security: (
+    <>
+      <path d="M12 3 19 6v5c0 4.5-2.9 7.6-7 10-4.1-2.4-7-5.5-7-10V6l7-3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  ai: (
+    <>
+      <path d="m12 3 1.7 6.3L20 12l-6.3 2.7L12 21l-1.7-6.3L4 12l6.3-2.7L12 3Z" />
+      <path d="M19 3v4m-2-2h4" />
+    </>
+  ),
+  token: (
+    <>
+      <circle cx="8" cy="12" r="4" />
+      <path d="M12 12h9m-3 0v3m-3-3v2" />
+    </>
+  )
+};
+
+function TechSkill({ label, icon, symbol }) {
+  const iconNames = Array.isArray(icon) ? icon : icon ? [icon] : [];
+
+  return (
+    <li>
+      <span className={`skill-list__icon${iconNames.length > 1 ? " skill-list__icon--pair" : ""}`} aria-hidden="true">
+        {iconNames.length > 0 ? iconNames.map((name) => (
+          <img key={name} src={`/images/skills/${name}.svg`} alt="" width="24" height="24" loading="lazy" />
+        )) : (
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            {customSkillGlyphs[symbol]}
+          </svg>
+        )}
+      </span>
+      <span className="skill-list__label">{label}</span>
+    </li>
+  );
+}
+
 export default function HomeContent() {
   return (
     <main id="main">
@@ -84,44 +129,76 @@ export default function HomeContent() {
         </section>
       
         
-        <section className="section section--rule">
+        <section className="section section--rule capability-section">
           <div className="wrap">
-            <div className="sec-head reveal">
-              <p className="sec-index">01 — What I do</p>
-              <h2 className="sec-title">Three things I do well, and do end to end.</h2>
-              <p className="sec-lede">
-                I work across the whole slice of a feature — the interface someone uses,
-                the API behind it, and the data it depends on. That means fewer handoffs
-                and fewer places for a product to break.
-              </p>
+            <div className="capability-intro">
+              <div className="capability-intro__copy reveal">
+                <p className="sec-index">01 — What I do</p>
+                <h2 className="sec-title">I build across the whole stack.</h2>
+                <p className="sec-lede">
+                  From the interface someone uses to the APIs and data behind it,
+                  I connect each layer into one product that holds up in production.
+                </p>
+              </div>
+              <figure className="capability-flow reveal">
+                <figcaption className="capability-flow__label">One connected build</figcaption>
+                <div className="capability-flow__steps" aria-hidden="true">
+                  <span className="capability-flow__step">Interface</span>
+                  <span className="capability-flow__connector"><i></i></span>
+                  <span className="capability-flow__step">API</span>
+                  <span className="capability-flow__connector"><i></i></span>
+                  <span className="capability-flow__step">Data</span>
+                </div>
+                <p className="capability-flow__caption">Designed, built, and shipped end to end.</p>
+              </figure>
             </div>
-      
-            <ul className="rule-list reveal">
-              <li>
-                <span className="idx">A</span>
-                <div className="body">
-                  <h3>Frontend experiences</h3>
-                  <p>Responsive interfaces in React and Next.js with TypeScript and Tailwind — built as component systems, not one-off pages, so they stay consistent as a product grows.</p>
+
+            <div className="capability-grid">
+              <article className="capability-card reveal">
+                <div className="capability-card__head">
+                  <span className="capability-card__index">01 / INTERFACE</span>
+                  <svg className="capability-card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+                    <rect x="5.5" y="7.5" width="29" height="25" rx="3"></rect>
+                    <path d="M6 14h28M11 11h.01M15 11h.01M11 20h8M11 24h18M11 28h13"></path>
+                  </svg>
                 </div>
-                <span className="side">React · Next.js</span>
-              </li>
-              <li>
-                <span className="idx">B</span>
-                <div className="body">
-                  <h3>Backend APIs &amp; data</h3>
-                  <p>REST APIs in Django, Node.js and Express, modelled around PostgreSQL or MongoDB, with validation, real-time endpoints and the reliability work that production needs.</p>
+                <h3>Frontend experiences</h3>
+                <p>Responsive React and Next.js interfaces, built as thoughtful component systems that stay consistent as a product grows.</p>
+                <ul className="capability-card__stack" aria-label="Frontend technologies">
+                  <li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li>
+                </ul>
+              </article>
+
+              <article className="capability-card reveal">
+                <div className="capability-card__head">
+                  <span className="capability-card__index">02 / SYSTEMS</span>
+                  <svg className="capability-card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+                    <path d="m20 6 13 7-13 7-13-7 13-7Z"></path>
+                    <path d="m7 20 13 7 13-7M7 27l13 7 13-7"></path>
+                  </svg>
                 </div>
-                <span className="side">Django · Node · SQL</span>
-              </li>
-              <li>
-                <span className="idx">C</span>
-                <div className="body">
-                  <h3>Auth &amp; AI integration</h3>
-                  <p>JWT-based authentication and role-aware dashboards, plus AI and computer-vision features delivered through WebSockets, REST APIs and deployed cloud services.</p>
+                <h3>Backend APIs &amp; data</h3>
+                <p>Reliable APIs, clear data models, and real-time endpoints built for the needs of a product in production.</p>
+                <ul className="capability-card__stack" aria-label="Backend technologies">
+                  <li>Django</li><li>Node.js</li><li>Express</li><li>PostgreSQL</li>
+                </ul>
+              </article>
+
+              <article className="capability-card reveal">
+                <div className="capability-card__head">
+                  <span className="capability-card__index">03 / INTELLIGENCE</span>
+                  <svg className="capability-card__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M20 5.5 32 10v9c0 7.5-4.9 12.4-12 15.5C12.9 31.4 8 26.5 8 19v-9l12-4.5Z"></path>
+                    <path d="m15 20 3.5 3.5L25 17"></path>
+                  </svg>
                 </div>
-                <span className="side">JWT · WebSockets · AI</span>
-              </li>
-            </ul>
+                <h3>Auth &amp; AI integration</h3>
+                <p>Secure, role-aware workflows plus AI and computer-vision features connected to real product systems.</p>
+                <ul className="capability-card__stack" aria-label="Integration technologies">
+                  <li>JWT</li><li>WebSockets</li><li>AI</li>
+                </ul>
+              </article>
+            </div>
           </div>
         </section>
       
@@ -140,16 +217,7 @@ export default function HomeContent() {
       
               <article className="proj">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w40"></div>
-                    <div className="mock__panel">
-                      <div className="mock__cell mock__cell--accent"></div>
-                      <div className="mock__cell"></div>
-                      <div className="mock__cell"></div>
-                      <div className="mock__cell mock__cell--ochre"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/job-portal-dashboard.jpeg" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>Full-stack</span><span>2025</span></div>
@@ -168,15 +236,7 @@ export default function HomeContent() {
       
               <article className="proj">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w60"></div>
-                    <div className="mock__panel" style={{gridTemplateColumns: "1fr"}}>
-                      <div className="mock__cell mock__cell--accent" style={{height: "26px"}}></div>
-                      <div className="mock__cell"></div>
-                      <div className="mock__cell"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/frosch-bottle-scanning.png" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>AI integration</span><span>2025</span></div>
@@ -195,16 +255,7 @@ export default function HomeContent() {
       
               <article className="proj">
                 <div className="proj__thumb" aria-hidden="true">
-                  <div className="mock">
-                    <div className="mock__bar"><span className="mock__dot"></span><span className="mock__dot"></span><span className="mock__dot"></span></div>
-                    <div className="mock__row mock__row--w80"></div>
-                    <div className="mock__panel">
-                      <div className="mock__cell"></div>
-                      <div className="mock__cell mock__cell--ochre"></div>
-                      <div className="mock__cell mock__cell--accent"></div>
-                      <div className="mock__cell"></div>
-                    </div>
-                  </div>
+                  <img className="proj__image" src="/images/projects/cvat-data-annotation.png" alt="" loading="lazy" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>Full-stack</span><span>2024</span></div>
@@ -315,7 +366,7 @@ export default function HomeContent() {
         </section>
       
         
-        <section className="section">
+        <section className="section home-tech">
           <div className="wrap">
             <div className="split">
               <div className="reveal">
@@ -328,33 +379,44 @@ export default function HomeContent() {
                 <a className="btn btn--ghost btn--sm mt-3" href="/skills">Full skills breakdown</a>
               </div>
       
-              <div className="reveal">
-                <div className="skill-groups" style={{gridTemplateColumns: "1fr 1fr"}}>
+              <div className="skill-groups home-tech__groups reveal">
                   <div className="skill-group">
                     <div className="skill-group__head"><h3>Frontend</h3><span className="skill-group__count">05</span></div>
                     <ul className="skill-list">
-                      <li>React.js</li><li>Next.js</li><li>TypeScript</li><li>JavaScript (ES2022+)</li><li>Tailwind CSS</li>
+                      <TechSkill label="React.js" icon="react" />
+                      <TechSkill label="Next.js" icon="nextdotjs" />
+                      <TechSkill label="TypeScript" icon="typescript" />
+                      <TechSkill label="JavaScript (ES2022+)" icon="javascript" />
+                      <TechSkill label="Tailwind CSS" icon="tailwindcss" />
                     </ul>
                   </div>
                   <div className="skill-group">
-                    <div className="skill-group__head"><h3>Backend</h3><span className="skill-group__count">04</span></div>
+                    <div className="skill-group__head"><h3>Backend</h3><span className="skill-group__count">05</span></div>
                     <ul className="skill-list">
-                      <li>Node.js</li><li>Express.js</li><li>REST API design</li><li>Auth &amp; authorisation</li>
+                      <TechSkill label="Node.js" icon="nodedotjs" />
+                      <TechSkill label="Express.js" icon="express" />
+                      <TechSkill label="Python / Django" icon="python" />
+                      <TechSkill label="REST API design" symbol="api" />
+                      <TechSkill label="Auth &amp; authorisation" symbol="security" />
                     </ul>
                   </div>
                   <div className="skill-group">
                     <div className="skill-group__head"><h3>Data</h3><span className="skill-group__count">03</span></div>
                     <ul className="skill-list">
-                      <li>PostgreSQL</li><li>MongoDB</li><li>Supabase</li>
+                      <TechSkill label="PostgreSQL" icon="postgresql" />
+                      <TechSkill label="MongoDB" icon="mongodb" />
+                      <TechSkill label="Supabase" icon="supabase" />
                     </ul>
                   </div>
                   <div className="skill-group">
                     <div className="skill-group__head"><h3>AI &amp; tooling</h3><span className="skill-group__count">04</span></div>
                     <ul className="skill-list">
-                      <li>OpenAI API</li><li>Git &amp; GitHub</li><li>Railway</li><li>JWT</li>
+                      <TechSkill label="OpenAI API" symbol="ai" />
+                      <TechSkill label="Git &amp; GitHub" icon={["git", "github"]} />
+                      <TechSkill label="Railway" icon="railway" />
+                      <TechSkill label="JWT" symbol="token" />
                     </ul>
                   </div>
-                </div>
               </div>
             </div>
           </div>

@@ -134,12 +134,20 @@ export default async function ProjectPage({ searchParams }) {
         <section className="pd-block">
           <h2><span className="n">08</span> Screenshots</h2>
           <p className="small muted" style={{ marginBottom: "1.25rem" }}>
-            Visual placeholders — replace with real screenshots of the project.
+            {project.shots.some((shot) => shot.src)
+              ? "Provided project screenshots are shown; remaining views will be added when available."
+              : "Visual placeholders — replace with real screenshots of the project."}
           </p>
           <div className="shot-grid">
             {project.shots.map((shot, index) => (
               <figure className="shot" style={{ margin: 0 }} key={shot.cap}>
-                <div className="shot__frame" aria-hidden="true"><MockThumbnail variant={index} /></div>
+                <div className="shot__frame">
+                  {shot.src ? (
+                    <img className="shot__image" src={shot.src} alt={shot.alt || shot.cap} loading="lazy" />
+                  ) : (
+                    <div aria-hidden="true"><MockThumbnail variant={index} /></div>
+                  )}
+                </div>
                 <figcaption className="shot__cap">{shot.cap}</figcaption>
               </figure>
             ))}

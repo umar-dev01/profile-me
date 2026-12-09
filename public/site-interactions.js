@@ -1,1 +1,78 @@
-(function () { "use strict"; var toggle = document.querySelector(".nav__toggle"), menu = document.getElementById("mobile-menu"); function closeMenu() { !menu || !toggle || (menu.classList.remove("is-open"), toggle.setAttribute("aria-expanded", "false"), document.body.style.overflow = "") } toggle && menu && (toggle.addEventListener("click", function () { var open = menu.classList.toggle("is-open"); toggle.setAttribute("aria-expanded", open ? "true" : "false"), document.body.style.overflow = open ? "hidden" : "" }), menu.addEventListener("click", function (e) { e.target.closest("a") && closeMenu() }), document.addEventListener("keydown", function (e) { e.key === "Escape" && closeMenu() }), window.addEventListener("resize", function () { window.innerWidth > 860 && closeMenu() })); var reveals = document.querySelectorAll(".reveal"); if (reveals.length) if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { entry.isIntersecting && (entry.target.classList.add("is-in"), io.unobserve(entry.target)) }) }, { rootMargin: "0px 0px -8% 0px", threshold: .08 }); reveals.forEach(function (el) { io.observe(el) }) } else reveals.forEach(function (el) { el.classList.add("is-in") }); var chips = document.querySelectorAll(".chip[data-filter]"), cards = document.querySelectorAll("[data-category]"), emptyNote = document.getElementById("filter-empty"); chips.length && cards.length && chips.forEach(function (chip) { chip.addEventListener("click", function () { var filter = chip.getAttribute("data-filter"); chips.forEach(function (c) { c.setAttribute("aria-pressed", "false") }), chip.setAttribute("aria-pressed", "true"); var shown = 0; cards.forEach(function (card) { var match = filter === "all" || card.getAttribute("data-category") === filter; card.style.display = match ? "" : "none", match && shown++ }), emptyNote && (emptyNote.hidden = shown !== 0) }) }); var form = document.getElementById("contact-form"); if (form) { let setError = function (field, message) { var err = document.getElementById(field.id + "-error"); message ? (field.setAttribute("aria-invalid", "true"), err && (err.textContent = message, err.classList.add("is-shown"))) : (field.removeAttribute("aria-invalid"), err && (err.textContent = "", err.classList.remove("is-shown"))) }, validate = function () { var ok = !0, name = form.elements.name, email = form.elements.email, message = form.elements.message; name.value.trim() ? setError(name, "") : (setError(name, "Please enter your name."), ok = !1); var emailVal = email.value.trim(), emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal); return emailVal ? emailOk ? setError(email, "") : (setError(email, "That email address does not look valid."), ok = !1) : (setError(email, "Please enter your email address."), ok = !1), message.value.trim().length < 10 ? (setError(message, "Please write at least 10 characters."), ok = !1) : setError(message, ""), ok }; var status = document.getElementById("form-status");["name", "email", "message"].forEach(function (n) { var el = form.elements[n]; el && el.addEventListener("input", function () { setError(el, "") }) }), form.addEventListener("submit", function (e) { if (e.preventDefault(), !validate()) { var firstBad = form.querySelector('[aria-invalid="true"]'); firstBad && firstBad.focus(); return } status && (status.textContent = "Validation passed. This is a front-end prototype, so nothing was sent — connect a form service or backend endpoint to make this form live.", status.classList.add("is-shown"), status.focus()), form.reset() }) } var yearEls = document.querySelectorAll("[data-year]"); yearEls.forEach(function (el) { el.textContent = new Date().getFullYear() }) })();
+(function () {
+  "use strict";
+
+  var toggle = document.querySelector(".nav__toggle");
+  var menu = document.getElementById("mobile-menu");
+
+  function closeMenu() {
+    if (!menu || !toggle) return;
+    menu.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var isOpen = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    });
+    menu.addEventListener("click", function (event) {
+      if (event.target.closest("a")) closeMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) closeMenu();
+    });
+  }
+
+  var reveals = document.querySelectorAll(".reveal");
+  if (reveals.length) {
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      reveals.forEach(function (element) {
+        observer.observe(element);
+      });
+    } else {
+      reveals.forEach(function (element) {
+        element.classList.add("is-in");
+      });
+    }
+  }
+
+  var chips = document.querySelectorAll(".chip[data-filter]");
+  var cards = document.querySelectorAll("[data-category]");
+  var emptyNote = document.getElementById("filter-empty");
+
+  if (chips.length && cards.length) {
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var filter = chip.getAttribute("data-filter");
+        chips.forEach(function (item) {
+          item.setAttribute("aria-pressed", "false");
+        });
+        chip.setAttribute("aria-pressed", "true");
+
+        var shown = 0;
+        cards.forEach(function (card) {
+          var matches = filter === "all" || card.getAttribute("data-category") === filter;
+          card.style.display = matches ? "" : "none";
+          if (matches) shown++;
+        });
+        if (emptyNote) emptyNote.hidden = shown !== 0;
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-year]").forEach(function (element) {
+    element.textContent = new Date().getFullYear();
+  });
+})();

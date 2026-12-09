@@ -1,0 +1,111 @@
+import nodemailer from "nodemailer";
+import { NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export async function POST(request) {
+  let payload;
+
+  try {
+    payload = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
+  }
+
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return NextResponse.json({ error: "Request body must be a JSON object." }, { status: 400 });
+  }
+
+  const name = typeof payload.name === "string" ? payload.name.trim() : "";
+  const email = typeof payload.email === "string" ? payload.email.trim() : "";
+  const subject = typeof payload.subject === "string" ? payload.subject.trim() : "";
+  const message = typeof payload.message === "string" ? payload.message.trim() : "";
+
+  if (!name || name.length > 120 || /[\r\n]/.test(name)) {
+    return NextResponse.json(
+      { error: "Name is required, must be 120 characters or fewer, and cannot contain line breaks." },
+      { status: 400 }
+    );
+  }
+
+  if (!EMAIL_PATTERN.test(email) || email.length > 254) {
+    return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+  }
+
+  if (subject.length > 160) {
+    return NextResponse.json({ error: "Subject must be 160 characters or fewer." }, { status: 400 });
+  }
+
+  if (message.length < 10 || message.length > 5000) {
+    return NextResponse.json(
+      { error: "Message must be 10 to 5,000 characters long." },
+      { status: 400 }
+    );
+  }
+
+  const {
+    SMTP_HOST,
+    SMTP_USER,
+    SMTP_PASSWORD,
+    CONTACT_FROM_EMAIL,
+    CONTACT_TO_EMAIL
+  } = process.env;
+  const smtpPort = Number(process.env.SMTP_PORT);
+  const secureSetting = process.env.SMTP_SECURE;
+
+  if (
+    !SMTP_HOST ||
+    !SMTP_USER ||
+    !SMTP_PASSWORD ||
+    !EMAIL_PATTERN.test(CONTACT_FROM_EMAIL || "") ||
+    !EMAIL_PATTERN.test(CONTACT_TO_EMAIL || "") ||
+    !Number.isInteger(smtpPort) ||
+    smtpPort < 1 ||
+    smtpPort > 65535 ||
+    !["true", "false"].includes(secureSetting)
+  ) {
+    return NextResponse.json(
+      { error: "Email delivery is not configured yet. Please use the direct email address instead." },
+      { status: 503 }
+    );
+  }
+
+  const safeSubject = subject.replace(/[\r\n]+/g, " ").slice(0, 160);
+
+  try {
+    const transport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port: smtpPort,
+      secure: secureSetting === "true",
+      requireTLS: secureSetting === "false",
+      auth: {
+        user: SMTP_USER,
+        pass: SMTP_PASSWORD
+      }
+    });
+
+    await transport.sendMail({
+      from: { name: "Portfolio Contact Form", address: CONTACT_FROM_EMAIL },
+      to: CONTACT_TO_EMAIL,
+      replyTo: { name, address: email },
+      subject: `Portfolio message: ${safeSubject || name}`.slice(0, 200),
+      text: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Subject: ${safeSubject || "(not provided)"}`,
+        "",
+        message
+      ].join("\n")
+    });
+
+    return NextResponse.json({ message: "Thanks for your message. I'll get back to you soon." });
+  } catch (error) {
+    console.error("Contact form email delivery failed.", error);
+    return NextResponse.json(
+      { error: "Your message could not be sent right now. Please try again or use the direct email address." },
+      { status: 502 }
+    );
+  }
+}

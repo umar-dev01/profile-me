@@ -1,4 +1,47 @@
+"use client";
+
+import { useState } from "react";
+
 export default function ContactContent() {
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState(null);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (isSending) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const payload = Object.fromEntries(formData.entries());
+
+    setIsSending(true);
+    setStatus(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        setStatus({ type: "error", message: result.error || "Your message could not be sent." });
+        return;
+      }
+
+      form.reset();
+      setStatus({ type: "success", message: result.message });
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Your message could not be sent right now. Please try again or use the direct email address."
+      });
+    } finally {
+      setIsSending(false);
+    }
+  }
+
   return (
     <main id="main">
       <section className="page-head">
@@ -61,43 +104,48 @@ export default function ContactContent() {
                 <p className="sec-index">02 — Message</p>
                 <h2 className="sec-title" style={{marginTop: "0.75rem", fontSize: "var(--t-xl)"}}>Send a message.</h2>
       
-                <form className="form mt-3" id="contact-form" novalidate>
+                <form className="form mt-3" id="contact-form" onSubmit={handleSubmit}>
                   <div className="form__row">
                     <div className="field">
                       <label htmlFor="name">Your name <span className="req" aria-hidden="true">*</span></label>
-                      <input type="text" id="name" name="name" autoComplete="name" required aria-describedby="name-error" />
+                      <input type="text" id="name" name="name" autoComplete="name" maxLength={120} required aria-describedby="name-error" />
                       <span className="field__error" id="name-error" role="alert"></span>
                     </div>
                     <div className="field">
                       <label htmlFor="email">Email address <span className="req" aria-hidden="true">*</span></label>
-                      <input type="email" id="email" name="email" autoComplete="email" required aria-describedby="email-error" />
+                      <input type="email" id="email" name="email" autoComplete="email" maxLength={254} required aria-describedby="email-error" />
                       <span className="field__error" id="email-error" role="alert"></span>
                     </div>
                   </div>
       
                   <div className="field">
                     <label htmlFor="subject">Subject</label>
-                    <input type="text" id="subject" name="subject" autoComplete="off" />
+                    <input type="text" id="subject" name="subject" autoComplete="off" maxLength={160} />
                   </div>
       
                   <div className="field">
                     <label htmlFor="message">Message <span className="req" aria-hidden="true">*</span></label>
-                    <textarea id="message" name="message" required aria-describedby="message-error" placeholder="What are you building, and what do you need help with?"></textarea>
+                    <textarea id="message" name="message" minLength={10} maxLength={5000} required aria-describedby="message-error" placeholder="What are you building, and what do you need help with?"></textarea>
                     <span className="field__error" id="message-error" role="alert"></span>
                   </div>
       
-                  <button className="btn btn--primary btn--block" type="submit">
-                    Send message
+                  <button className="btn btn--primary btn--block" type="submit" disabled={isSending}>
+                    {isSending ? "Sending…" : "Send message"}
                     <svg className="arrow" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </button>
       
-                  <div className="form__status" id="form-status" role="status" tabIndex="-1"></div>
+                  <div
+                    className={`form__status${status ? " is-shown" : ""}${status?.type === "error" ? " form__status--error" : ""}`}
+                    id="form-status"
+                    role={status?.type === "error" ? "alert" : "status"}
+                    aria-live={status?.type === "error" ? "assertive" : "polite"}
+                    tabIndex="-1"
+                  >
+                    {status?.message}
+                  </div>
       
                   <p className="form__note">
-                    <strong>This form is a prototype.</strong> It validates your input in the
-                    browser but does not send anything — no backend or form service is
-                    connected. To make it live, point it at your own endpoint or a form
-                    service you control. For now, please use the email address on the left.
+                    Your message will be sent directly to my inbox. Your email address is used only so I can reply.
                   </p>
                 </form>
               </div>

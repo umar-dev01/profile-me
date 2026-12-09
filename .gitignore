@@ -1,4 +1,24 @@
-.next/
-node_modules/
-out/
-.env*.local
+# Dependencies
+/node_modules/
+
+# Next.js
+/.next/
+/out/
+/build/
+
+# Environment files (keep the example template tracked)
+.env
+.env.*
+!.env.example
+
+# Deployment
+/.vercel/
+
+# Logs and debug output
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local operating-system files
+.DS_Store
+Thumbs.db

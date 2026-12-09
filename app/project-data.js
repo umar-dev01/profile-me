@@ -283,7 +283,14 @@ const PROJECTS = {
     responsibilities: ['Built the Next.js and TypeScript interface.', 'Developed Django APIs and PostgreSQL models.', 'Implemented live updates with WebSockets.', 'Deployed and operated services on AWS EC2.'],
     features: ['Candidate application flows', 'Admin dashboards', 'Real-time status updates', 'Production deployment'],
     implementation: 'The application combines a typed Next.js frontend with Django REST endpoints and WebSocket delivery for live workflow updates.',
-    shots: [{ cap: 'Candidate application workflow' }, { cap: 'Admin dashboard' }],
+    shots: [
+      { cap: 'Candidate application workflow' },
+      {
+        src: '/images/projects/job-portal-dashboard.jpeg',
+        alt: 'Career Portal admin dashboard showing job listings, application counts and filters',
+        cap: 'Career Portal admin job listings dashboard'
+      }
+    ],
     outcome: 'The platform is live at career.xis.ai.'
   });
 
@@ -300,7 +307,14 @@ const PROJECTS = {
     responsibilities: ['Built the Next.js monitoring interface.', 'Implemented Django Channels and WebSocket delivery.', 'Containerized services with Docker.', 'Integrated real-time camera and inference workflows.'],
     features: ['Live camera feed', 'Damage, dent and scratch detection', 'Real-time operator status', 'Containerized deployment'],
     implementation: 'A calibrated camera stream feeds the inspection pipeline, with inference results published through WebSocket endpoints and REST APIs.',
-    shots: [{ cap: 'Live conveyor inspection' }, { cap: 'Bottle condition status' }],
+    shots: [
+      {
+        src: '/images/projects/frosch-bottle-scanning.png',
+        alt: 'Frosch inspection app product selection screen showing Baguette and Donut camera workflows',
+        cap: 'Frosch product selection screen for inspection workflows'
+      },
+      { cap: 'Bottle condition status' }
+    ],
     outcome: 'Delivered as a production-ready real-time scanning workflow.'
   });
 
@@ -317,7 +331,14 @@ const PROJECTS = {
     responsibilities: ['Built the Next.js frontend.', 'Developed Django APIs and PostgreSQL storage.', 'Organized datasets and labels for team workflows.', 'Kept company data private on internal infrastructure.'],
     features: ['Image and video annotation', 'Centralized datasets', 'Centralized labels', 'Private company hosting'],
     implementation: 'A Next.js interface communicates with a Django backend and PostgreSQL data model for private annotation workflows.',
-    shots: [{ cap: 'Dataset and label overview' }, { cap: 'Annotation workflow' }],
+    shots: [
+      {
+        src: '/images/projects/cvat-data-annotation.png',
+        alt: 'CVAT image-annotation editor displaying ring-shaped cookies with dataset and annotation tools',
+        cap: 'CVAT annotation editor showing cookie images'
+      },
+      { cap: 'Dataset and label overview' }
+    ],
     outcome: 'Used as an internal alternative to public annotation services.'
   });
 
@@ -334,7 +355,14 @@ const PROJECTS = {
     responsibilities: ['Built responsive React interfaces.', 'Implemented Express APIs and MongoDB models.', 'Added JWT authentication and role-based access.', 'Configured cross-platform CORS and deployment environments.'],
     features: ['Product browsing', 'Cart and wishlist', 'Secure checkout', 'Customer and admin roles'],
     implementation: 'The React frontend is deployed on Vercel and communicates with the Express API on Render through a configured CORS and environment setup.',
-    shots: [{ cap: 'Customer storefront' }, { cap: 'Admin interface' }],
+    shots: [
+      {
+        src: '/images/projects/hekto-storefront.png',
+        alt: 'Hekto furniture storefront featuring a new collection and a pink accent chair',
+        cap: 'Hekto furniture storefront'
+      },
+      { cap: 'Admin interface' }
+    ],
     outcome: 'Delivered as a complete end-to-end e-commerce platform.'
   });
 
@@ -351,7 +379,14 @@ const PROJECTS = {
     responsibilities: ['Built the Next.js interface.', 'Implemented Flask and Django backend services.', 'Integrated supported video sources.', 'Stored application data in PostgreSQL.'],
     features: ['Supported source handling', 'Download workflow', 'Modern web interface', 'PostgreSQL-backed data'],
     implementation: 'The Next.js frontend submits requests to backend services that handle source processing and downloadable content.',
-    shots: [{ cap: 'Download interface' }, { cap: 'Supported source workflow' }],
+    shots: [
+      {
+        src: '/images/projects/video-downloader.jpeg',
+        alt: 'Video Downloader interface with supported platforms, connection status and download options',
+        cap: 'Video Downloader interface'
+      },
+      { cap: 'Supported source workflow' }
+    ],
     outcome: 'Delivered a functional multi-source video download platform.'
   });
 
