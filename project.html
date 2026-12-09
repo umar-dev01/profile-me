@@ -68,7 +68,7 @@ sweep(document)})();</script>
   <div class="wrap nav__inner">
     <a class="brand" href="index.html" aria-label="Home">
       <span class="brand__mark" aria-hidden="true">FS</span>
-      <span class="brand__name">Your Name<span class="brand__dot">.</span></span>
+      <span class="brand__name">Umar Fazal<span class="brand__dot">.</span></span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav__links">
@@ -113,8 +113,8 @@ sweep(document)})();</script>
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">FS</span><span class="brand__name">Your Name<span class="brand__dot">.</span></span></a>
-        <p>Full-stack developer building production-oriented web applications. Placeholder content — replace with your own details.</p>
+        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">FS</span><span class="brand__name">Umar Fazal<span class="brand__dot">.</span></span></a>
+        <p>Full-stack web engineer building AI-integrated, real-time and production-oriented applications.</p>
       </div>
       <div>
         <h4>Pages</h4>
@@ -127,12 +127,12 @@ sweep(document)})();</script>
         <h4>Elsewhere</h4>
         <ul>
           <li><a href="contact.html">Contact</a></li><li><a href="resume.html">Résumé</a></li>
-          <li><a href="#" rel="noopener">GitHub — placeholder</a></li><li><a href="#" rel="noopener">LinkedIn — placeholder</a></li>
+          <li><a href="https://github.com/umar-dev01" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/umar-tech-dev" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span data-year>2026</span> Your Name. All rights reserved.</span>
+      <span>© <span data-year>2026</span> Umar Fazal. All rights reserved.</span>
       <span>Built with semantic HTML, CSS and vanilla JS.</span>
     </div>
   </div>
@@ -415,6 +415,108 @@ sweep(document)})();</script>
     }
   };
 
+  PROJECTS['job-portal'] = Object.assign({}, PROJECTS['operations-dashboard'], {
+    title: 'Job Portal Application',
+    category: 'Full-stack',
+    year: '2025',
+    lede: 'A live job platform for candidate applications and admin operations, with real-time updates.',
+    role: 'Full-stack developer',
+    team: 'XIS.ai',
+    stack: ['Next.js', 'TypeScript', 'Django', 'WebSockets', 'PostgreSQL', 'AWS EC2'],
+    problem: 'Candidate applications and administrative workflows needed to stay in sync across a large job portal.',
+    solution: 'Built candidate-facing flows and clear admin dashboards on Next.js and Django, with live updates delivered through WebSockets.',
+    responsibilities: ['Built the Next.js and TypeScript interface.', 'Developed Django APIs and PostgreSQL models.', 'Implemented live updates with WebSockets.', 'Deployed and operated services on AWS EC2.'],
+    features: ['Candidate application flows', 'Admin dashboards', 'Real-time status updates', 'Production deployment'],
+    implementation: 'The application combines a typed Next.js frontend with Django REST endpoints and WebSocket delivery for live workflow updates.',
+    shots: [{ cap: 'Candidate application workflow' }, { cap: 'Admin dashboard' }],
+    outcome: 'The platform is live at career.xis.ai.'
+  });
+
+  PROJECTS['bottle-scanning'] = Object.assign({}, PROJECTS['document-assistant'], {
+    title: 'Frosch Bottle Scanning System',
+    category: 'AI integration',
+    year: '2025',
+    lede: 'Real-time bottle inspection over calibrated camera streams, identifying damage, dents and scratches.',
+    role: 'Full-stack engineer',
+    team: 'XIS.ai',
+    stack: ['Next.js', 'Django Channels', 'Docker', 'AWS EC2', 'WebSockets', 'Computer Vision'],
+    problem: 'A conveyor system needed reliable visual inspection while producing fast, actionable results.',
+    solution: 'Connected real-time cameras to a Django/Next.js system that runs model inference and streams each bottle condition to operators.',
+    responsibilities: ['Built the Next.js monitoring interface.', 'Implemented Django Channels and WebSocket delivery.', 'Containerized services with Docker.', 'Integrated real-time camera and inference workflows.'],
+    features: ['Live camera feed', 'Damage, dent and scratch detection', 'Real-time operator status', 'Containerized deployment'],
+    implementation: 'A calibrated camera stream feeds the inspection pipeline, with inference results published through WebSocket endpoints and REST APIs.',
+    shots: [{ cap: 'Live conveyor inspection' }, { cap: 'Bottle condition status' }],
+    outcome: 'Delivered as a production-ready real-time scanning workflow.'
+  });
+
+  PROJECTS['data-annotation'] = Object.assign({}, PROJECTS['operations-dashboard'], {
+    title: 'CVAT Data Annotation Tool',
+    category: 'AI integration',
+    year: '2025',
+    lede: 'A private platform for annotating image and video datasets used to train AI models.',
+    role: 'Full-stack developer',
+    team: 'XIS.ai',
+    stack: ['Next.js', 'Django', 'PostgreSQL'],
+    problem: 'The company needed to keep datasets and labels private while giving its team a consistent annotation workflow.',
+    solution: 'Built an internal Next.js and Django platform for dataset access, image and video labeling and centrally managed labels.',
+    responsibilities: ['Built the Next.js frontend.', 'Developed Django APIs and PostgreSQL storage.', 'Organized datasets and labels for team workflows.', 'Kept company data private on internal infrastructure.'],
+    features: ['Image and video annotation', 'Centralized datasets', 'Centralized labels', 'Private company hosting'],
+    implementation: 'A Next.js interface communicates with a Django backend and PostgreSQL data model for private annotation workflows.',
+    shots: [{ cap: 'Dataset and label overview' }, { cap: 'Annotation workflow' }],
+    outcome: 'Used as an internal alternative to public annotation services.'
+  });
+
+  PROJECTS['hekto-ecommerce'] = Object.assign({}, PROJECTS['operations-dashboard'], {
+    title: 'Hekto E-Commerce Platform',
+    category: 'Full-stack',
+    year: '2024',
+    lede: 'A complete shopping platform with listings, carts, wishlists, checkout and role-based access.',
+    role: 'Full-stack developer',
+    team: 'Sapphire Solutions',
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'JWT', 'Tailwind CSS', 'Vercel', 'Render'],
+    problem: 'Customers and administrators needed a single secure platform for browsing, ordering and operational management.',
+    solution: 'Built a React storefront, Express REST API and MongoDB data model, with JWT-protected role-aware capabilities deployed across Vercel and Render.',
+    responsibilities: ['Built responsive React interfaces.', 'Implemented Express APIs and MongoDB models.', 'Added JWT authentication and role-based access.', 'Configured cross-platform CORS and deployment environments.'],
+    features: ['Product browsing', 'Cart and wishlist', 'Secure checkout', 'Customer and admin roles'],
+    implementation: 'The React frontend is deployed on Vercel and communicates with the Express API on Render through a configured CORS and environment setup.',
+    shots: [{ cap: 'Customer storefront' }, { cap: 'Admin interface' }],
+    outcome: 'Delivered as a complete end-to-end e-commerce platform.'
+  });
+
+  PROJECTS['video-downloader'] = Object.assign({}, PROJECTS['operations-dashboard'], {
+    title: 'Video Downloader Platform',
+    category: 'Full-stack',
+    year: '2024',
+    lede: 'A web platform for downloading video content from YouTube, Instagram and other supported sources.',
+    role: 'Full-stack developer',
+    team: 'XIS.ai',
+    stack: ['Flask', 'Django', 'Next.js', 'PostgreSQL'],
+    problem: 'Users needed a consistent interface for discovering and downloading supported video content.',
+    solution: 'Combined a Next.js frontend with Flask and Django services for content handling and download workflows.',
+    responsibilities: ['Built the Next.js interface.', 'Implemented Flask and Django backend services.', 'Integrated supported video sources.', 'Stored application data in PostgreSQL.'],
+    features: ['Supported source handling', 'Download workflow', 'Modern web interface', 'PostgreSQL-backed data'],
+    implementation: 'The Next.js frontend submits requests to backend services that handle source processing and downloadable content.',
+    shots: [{ cap: 'Download interface' }, { cap: 'Supported source workflow' }],
+    outcome: 'Delivered a functional multi-source video download platform.'
+  });
+
+  PROJECTS['admin-tools'] = Object.assign({}, PROJECTS['operations-dashboard'], {
+    title: 'Production Admin Interfaces',
+    category: 'Frontend',
+    year: '2025',
+    lede: 'Clear admin screens for job applications, bottle inspection, annotation and operational workflows.',
+    role: 'Frontend and full-stack developer',
+    team: 'XIS.ai',
+    stack: ['Next.js', 'React', 'TypeScript', 'Django'],
+    problem: 'Complex operational workflows needed interfaces that stayed readable under real use.',
+    solution: 'Designed consistent admin screens with clear tables, status information and actionable workflows.',
+    responsibilities: ['Built Next.js and React interfaces.', 'Integrated Django and REST data.', 'Designed clear status and action states.', 'Collaborated with operational users on usability.'],
+    features: ['Application management', 'Inspection status', 'Annotation workflows', 'Operational dashboards'],
+    implementation: 'Reusable Next.js components expose Django-backed data with clear loading, empty and error states.',
+    shots: [{ cap: 'Operations dashboard' }, { cap: 'Workflow management screen' }],
+    outcome: 'Improved day-to-day usability across several production tools.'
+  });
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -470,7 +572,7 @@ sweep(document)})();</script>
     : '<span class="btn btn--ghost" aria-disabled="true" style="opacity:.55;cursor:not-allowed;">Live demo — placeholder</span>';
   var repoLink = p.links.repo
     ? '<a class="btn btn--ghost" href="' + esc(p.links.repo) + '" rel="noopener">GitHub</a>'
-    : '<span class="btn btn--ghost" aria-disabled="true" style="opacity:.55;cursor:not-allowed;">GitHub — placeholder</span>';
+    : '<a class="btn btn--ghost" href="https://github.com/umar-dev01" target="_blank" rel="noopener">GitHub</a>';
 
   root.innerHTML =
     '<section class="pd-hero"><div class="wrap">' +

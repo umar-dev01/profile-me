@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<main>
+  <a class="btn btn--primary" href="#">Primary</a>
+  <a class="btn btn--ghost" href="#">Ghost</a>
+  <span class="btn btn--ghost" aria-disabled="true">Disabled</span>
+  <button class="chip" type="button">Chip</button>
+  <span class="tag">Tag</span>
+  <article class="proj"><div class="proj__thumb"><div class="mock"></div></div><div class="proj__body"><a class="proj__link" href="#">Link</a></div></article>
+  <div class="card card--hover">Card</div>
+  <figure class="shot"><div class="shot__frame"><div class="mock"></div></div></figure>
+  <div class="skill-group"><h3>Skill</h3></div>
+  <p class="crumbs"><a href="#">Home</a></p>
+  <div class="field"><input type="text"></div>
+  <footer class="footer"><ul><li><a href="#">Footer link</a></li></ul></footer>
+  <button class="nav__toggle" type="button"><span></span></button>
+</main>
+<pre id="out">pending</pre>
+<script>
+var targets = [
+  ['btn', '.btn'],
+  ['btn-disabled', '.btn[aria-disabled="true"]'],
+  ['chip', '.chip'],
+  ['tag', '.tag'],
+  ['proj', '.proj'],
+  ['proj-link', '.proj__link'],
+  ['mock', '.mock'],
+  ['card', '.card'],
+  ['shot', '.shot'],
+  ['skill-group', '.skill-group'],
+  ['skill-h3', '.skill-group h3'],
+  ['crumbs-link', '.crumbs a'],
+  ['footer-link', '.footer ul a'],
+  ['field', '.field input'],
+  ['nav-toggle', '.nav__toggle']
+];
+var out = targets.map(function (t) {
+  var el = document.querySelector(t[1]);
+  if (!el) return t[0] + ':MISSING';
+  var s = getComputedStyle(el);
+  return t[0] + ' | prop=' + s.transitionProperty + ' | dur=' + s.transitionDuration + ' | ease=' + s.transitionTimingFunction;
+});
+var root = getComputedStyle(document.documentElement);
+out.unshift('reduced-motion=' + matchMedia('(prefers-reduced-motion: reduce)').matches + ' | hover=' + matchMedia('(hover: hover)').matches);
+out.unshift('tokens: fast=' + root.getPropertyValue('--dur-fast').trim() + ' base=' + root.getPropertyValue('--dur-base').trim() + ' card=' + root.getPropertyValue('--dur-card').trim() + ' image=' + root.getPropertyValue('--dur-image').trim());
+document.getElementById('out').textContent = out.join('\n');
+</script>
+</body></html>
