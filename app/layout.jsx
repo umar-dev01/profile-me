@@ -1,5 +1,7 @@
 import Script from "next/script";
+import "lenis/dist/lenis.css";
 import SiteFooter from "./site-footer";
+import SmoothScroll from "./smooth-scroll";
 import SiteHeader from "./site-header";
 import "../styles.css";
 
@@ -21,9 +23,11 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <SiteHeader />
+        <SmoothScroll />
         {children}
         <SiteFooter />
         <Script src="/site-interactions.js" strategy="afterInteractive" />
+        <Script src="/service-scroll-state.js" strategy="afterInteractive" />
       </body>
     </html>
   );

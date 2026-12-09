@@ -655,7 +655,7 @@ p:last-child {
   gap: .75rem;
   align-items: center;
 }
-.hero__cta > .btn--ghost {
+.hero__grid .hero__cta > .btn--ghost {
   height: 64px;
   padding: 0 1.25rem;
   justify-content: center;
@@ -666,12 +666,12 @@ p:last-child {
     color var(--dur-base) var(--ease-standard) 1s,
     transform var(--dur-fast) var(--ease-spring) 1s;
 }
-.hero__cta > .btn--ghost:hover {
+.hero__grid .hero__cta > .btn--ghost:hover {
   border-color: color-mix(in srgb,var(--accent) 70%,var(--line-strong));
   background: color-mix(in srgb,var(--accent) 10%,var(--paper-raised));
   box-shadow: 0 8px 24px -14px color-mix(in srgb,var(--accent) 50%,transparent);
 }
-.hero__cta > .btn--ghost:active {
+.hero__grid .hero__cta > .btn--ghost:active {
   transition-delay: 0s;
 }
 .uiverse-hero-button-slot {
@@ -1177,6 +1177,37 @@ p:last-child {
   font-size: var(--t-xs);
   color: var(--muted);
   white-space: nowrap;
+}
+.service-list > li {
+  padding-block: clamp(1.25rem,3vw,1.8rem);
+}
+.service-list .idx {
+  color: var(--accent);
+}
+.service-list .body h3 {
+  transition: color var(--dur-base) var(--ease-standard);
+}
+.service-list > li:hover {
+  border-top-color: var(--accent-border);
+  background: color-mix(in srgb,var(--accent) 5%,transparent);
+  box-shadow: 0 12px 30px -24px color-mix(in srgb,var(--accent) 70%,transparent);
+}
+.service-list > li.is-current {
+  border-top-color: var(--accent);
+  background: color-mix(in srgb,var(--accent) 5%,transparent);
+  box-shadow: 0 12px 30px -24px color-mix(in srgb,var(--accent) 70%,transparent);
+}
+.service-list > li:hover .body h3,
+.service-list > li.is-current .body h3 {
+  color: var(--accent);
+}
+.service-list > li.reveal {
+  transition:
+    opacity .6s var(--ease),
+    transform .6s var(--ease),
+    border-color var(--dur-card) var(--ease-interactive),
+    background-color var(--dur-card) var(--ease-interactive),
+    box-shadow var(--dur-card) var(--ease-out);
 }
 .stats {
   display: grid;
@@ -2105,7 +2136,7 @@ p:last-child {
     background: transparent;
     box-shadow: none;
   }
-  .hero__cta > .btn--ghost:hover {
+  .hero__grid .hero__cta > .btn--ghost:hover {
     border-color: var(--line-strong);
     background: transparent;
     box-shadow: none;
@@ -2167,6 +2198,12 @@ p:last-child {
   }
   .skill-group:hover h3 {
     color: inherit;
+  }
+  .service-list > li:hover {
+    border-top-color: var(--line);
+  }
+  .service-list > li:hover .body h3 {
+    color: var(--ink);
   }
   .tl-item:hover {
     border-top-color: var(--line);
