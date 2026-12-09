@@ -1,5 +1,5 @@
-import { getLegacyMain } from "./legacy-pages";
+import HomeContent from "./content/home";
 
 export default function HomePage() {
-  return <div dangerouslySetInnerHTML={{ __html: getLegacyMain("index") }} />;
+  return <HomeContent />;
 }

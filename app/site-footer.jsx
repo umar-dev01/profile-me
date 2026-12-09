@@ -34,7 +34,7 @@ export default function SiteFooter() {
         </p>
         <div className="footer__bottom">
           <span>© <span data-year>2026</span> Umar Fazal. All rights reserved.</span>
-          <span>Built with semantic HTML, CSS and vanilla JS.</span>
+          <span>Built with Next.js, React and CSS.</span>
         </div>
       </div>
     </footer>
