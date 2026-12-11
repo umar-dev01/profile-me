@@ -1,4 +1,5 @@
 import PrintButton from "../print-button";
+import { profileLinks } from "../profile-links";
 
 export default function ResumeContent() {
   return (
@@ -33,8 +34,8 @@ export default function ResumeContent() {
                 </div>
                 <div className="resume-contact">
                   <span>urj7905@gmail.com</span>
-                  <span>linkedin.com/in/umar-tech-dev</span>
-                  <span>github.com/umar-dev01</span>
+                  <a href={profileLinks.linkedin.href}>{profileLinks.linkedin.label}</a>
+                  <a href={profileLinks.github.href}>{profileLinks.github.label}</a>
                   <span>Pakistan · Remote</span>
                 </div>
               </div>

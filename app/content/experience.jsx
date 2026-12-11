@@ -58,7 +58,7 @@ export default function ExperienceContent() {
                   <p className="tl-org">Sapphire Solutions</p>
                   <ul>
                     <li>Architected and delivered full-stack applications with React, Node.js, Express and MongoDB.</li>
-                    <li>Built JWT authentication and session management with no reported security incidents.</li>
+                    <li>Implemented JWT authentication and session management.</li>
                     <li>Reduced API response times by 40% through query and schema optimisation.</li>
                     <li>Translated Figma designs into responsive, pixel-focused Tailwind CSS interfaces.</li>
                   </ul>
@@ -68,45 +68,6 @@ export default function ExperienceContent() {
                 </div>
               </div>
       
-            </div>
-          </div>
-        </section>
-      
-        <section className="section section--sunk">
-          <div className="wrap">
-            <div className="split">
-              <div className="reveal">
-                <p className="sec-index">01 — Beyond the job</p>
-                <h2 className="sec-title" style={{marginTop: "0.75rem"}}>Professional activities.</h2>
-              </div>
-              <div className="reveal">
-                <ul className="rule-list">
-                  <li>
-                    <span className="idx">A</span>
-                    <div className="body">
-                      <h3>Open-source contributions</h3>
-                      <p>Occasional pull requests to libraries I use — mostly documentation fixes and small bug reports with reproductions. [Add specifics or remove.]</p>
-                    </div>
-                    <span className="side">Ongoing</span>
-                  </li>
-                  <li>
-                    <span className="idx">B</span>
-                    <div className="body">
-                      <h3>Side projects</h3>
-                      <p>Small tools built to solve my own problems, which is usually where I learn a new technology properly. See the projects page.</p>
-                    </div>
-                    <span className="side">Ongoing</span>
-                  </li>
-                  <li>
-                    <span className="idx">C</span>
-                    <div className="body">
-                      <h3>Continuous learning</h3>
-                      <p>Currently deepening database design and query performance, and studying how AI features can be integrated without degrading a product's reliability.</p>
-                    </div>
-                    <span className="side">Current focus</span>
-                  </li>
-                </ul>
-              </div>
             </div>
           </div>
         </section>

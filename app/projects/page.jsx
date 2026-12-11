@@ -1,8 +1,8 @@
 import ProjectsContent from "../content/projects";
 
 export const metadata = {
-  "title": "Projects — Full-Stack Developer",
-  "description": "Selected full-stack projects: case studies covering problem, solution, implementation and technologies."
+  "title": "Projects",
+  "description": "Selected web, real-time, and computer-vision projects with project screenshots and technology details."
 };
 
 export default function ProjectsPage() {

@@ -1,3 +1,5 @@
+import { profileLinks } from "./profile-links";
+
 export default function SiteFooter() {
   return (
     <footer className="footer">
@@ -7,7 +9,7 @@ export default function SiteFooter() {
             <a className="brand" href="/" aria-label="Umar Fazal — Home">
               <span className="brand__logo" aria-hidden="true" />
             </a>
-            <p>Full-stack developer building production-oriented web applications. Placeholder content — replace with your own details.</p>
+            <p>Full-stack developer building web applications, real-time systems, and AI-powered products.</p>
           </div>
           <div>
             <h4>Pages</h4>
@@ -23,8 +25,8 @@ export default function SiteFooter() {
             <ul>
               <li><a href="/contact">Contact</a></li>
               <li><a href="/resume">Résumé</a></li>
-              <li><a href="#" rel="noopener">GitHub — placeholder</a></li>
-              <li><a href="#" rel="noopener">LinkedIn — placeholder</a></li>
+              <li><a href={profileLinks.github.href} target="_blank" rel="noreferrer">GitHub</a></li>
+              <li><a href={profileLinks.linkedin.href} target="_blank" rel="noreferrer">LinkedIn</a></li>
             </ul>
           </div>
         </div>

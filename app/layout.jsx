@@ -6,8 +6,14 @@ import SiteHeader from "./site-header";
 import "../styles.css";
 
 export const metadata = {
-  title: "Full-Stack Developer — Portfolio",
-  description: "Full-stack web developer building production-oriented applications.",
+  title: {
+    default: "Umar Tech Dev",
+    template: "%s | Umar Tech Dev",
+  },
+  description: "Umar Fazal's portfolio: full-stack web development, real-time systems, and AI-powered products.",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }) {

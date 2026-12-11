@@ -1,7 +1,7 @@
 import AboutContent from "../content/about";
 
 export const metadata = {
-  "title": "About — Full-Stack Developer",
+  "title": "About",
   "description": "Background, development philosophy and approach to problem-solving."
 };
 

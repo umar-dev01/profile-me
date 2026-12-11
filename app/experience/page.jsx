@@ -1,7 +1,7 @@
 import ExperienceContent from "../content/experience";
 
 export const metadata = {
-  "title": "Experience — Full-Stack Developer",
+  "title": "Experience",
   "description": "Professional experience, responsibilities and technical contributions."
 };
 

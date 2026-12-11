@@ -1112,16 +1112,6 @@ p:last-child {
 .proj__link:focus-visible .arrow {
   transform: translate(3px);
 }
-.mock {
-  position: absolute;
-  inset: 0;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  background: linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--paper-sunk);
-  transition: transform var(--dur-image) var(--ease-out);
-}
 .proj__image,
 .shot__image {
   position: absolute;
@@ -1133,63 +1123,10 @@ p:last-child {
   background: var(--paper-sunk);
   transition: transform var(--dur-image) var(--ease-out);
 }
-.proj:hover .mock,
-.proj:focus-within .mock,
-.shot:hover .mock {
-  transform: scale(1.03);
-}
 .proj:hover .proj__image,
 .proj:focus-within .proj__image,
 .shot:hover .shot__image {
   transform: scale(1.03);
-}
-.mock__bar {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-}
-.mock__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--line-strong);
-}
-.mock__row {
-  height: 8px;
-  border-radius: 2px;
-  background: var(--line-strong);
-  opacity: .55;
-}
-.mock__row--w40 {
-  width: 40%;
-}
-.mock__row--w60 {
-  width: 60%;
-}
-.mock__row--w80 {
-  width: 80%;
-}
-.mock__panel {
-  flex: 1;
-  border-radius: 4px;
-  border: 1px solid var(--line-strong);
-  background: var(--paper-raised);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 8px;
-}
-.mock__cell {
-  border-radius: 3px;
-  background: var(--paper-sunk);
-}
-.mock__cell--accent {
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-border);
-}
-.mock__cell--ochre {
-  background: var(--ochre-soft);
-  border: 1px solid var(--ochre-border);
 }
 .rule-list {
   list-style: none;
@@ -1666,14 +1603,21 @@ p:last-child {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.skill-list__icon .skill-list__git-mark,
+.skill-list__icon .skill-list__github-mark {
+  fill: currentColor;
+  stroke: none;
+}
 .skill-list__icon--pair {
   grid-auto-flow: column;
   grid-auto-columns: min-content;
   gap: .08rem;
 }
-.skill-list__icon--pair img {
-  width: .82rem;
-  height: .82rem;
+.skill-list__icon--pair img,
+.skill-list__icon--pair .skill-list__git-mark,
+.skill-list__icon--pair .skill-list__github-mark {
+  width: .88rem;
+  height: .88rem;
 }
 .home-tech .skill-list li:hover .skill-list__icon {
   transform: scale(1.06);
@@ -2621,9 +2565,7 @@ p:last-child {
   .proj:hover .proj__link {
     color: var(--accent);
   }
-  .proj:hover .proj__link .arrow,
-  .proj:hover .mock,
-  .shot:hover .mock {
+  .proj:hover .proj__link .arrow {
     transform: none;
   }
   .skill-group:hover {

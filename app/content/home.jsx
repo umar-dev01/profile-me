@@ -1,3 +1,5 @@
+import projects from "../project-data";
+
 const customSkillGlyphs = {
   api: (
     <>
@@ -31,7 +33,17 @@ function TechSkill({ label, icon, symbol }) {
     <li>
       <span className={`skill-list__icon${iconNames.length > 1 ? " skill-list__icon--pair" : ""}`} aria-hidden="true">
         {iconNames.length > 0 ? iconNames.map((name) => (
-          <img key={name} src={`/images/skills/${name}.svg`} alt="" width="24" height="24" loading="lazy" />
+          name === "github" ? (
+            <svg key={name} className="skill-list__github-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+          ) : name === "git" ? (
+            <svg key={name} className="skill-list__git-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" />
+            </svg>
+          ) : (
+            <img key={name} src={`/images/skills/${name}.svg`} alt="" width="24" height="24" loading="lazy" />
+          )
         )) : (
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
             {customSkillGlyphs[symbol]}
@@ -214,64 +226,32 @@ export default function HomeContent() {
             </div>
       
             <div className="proj-grid reveal">
-      
-              <article className="proj">
-                <div className="proj__thumb" aria-hidden="true">
-                  <img className="proj__image" src="/images/projects/job-portal-dashboard.jpeg" alt="" loading="lazy" />
-                </div>
-                <div className="proj__body">
-                  <div className="proj__meta"><span>Full-stack</span><span>2025</span></div>
-                  <h3 className="proj__title">Job Portal Application</h3>
-                  <p className="proj__desc">A live candidate and admin platform with application workflows and real-time WebSocket updates.</p>
-                  <div className="tag-row">
-                    <span className="tag">Next.js</span><span className="tag">PostgreSQL</span><span className="tag">JWT</span>
-                  </div>
-                  <div className="proj__foot">
-                    <a className="proj__link" href="/project?id=job-portal">Read case study
-                      <svg className="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-      
-              <article className="proj">
-                <div className="proj__thumb" aria-hidden="true">
-                  <img className="proj__image" src="/images/projects/frosch-bottle-scanning.png" alt="" loading="lazy" />
-                </div>
-                <div className="proj__body">
-                  <div className="proj__meta"><span>AI integration</span><span>2025</span></div>
-                  <h3 className="proj__title">Frosch Bottle Scanning</h3>
-                  <p className="proj__desc">A real-time conveyor inspection system identifying damage, dents and scratches through calibrated camera streams.</p>
-                  <div className="tag-row">
-                    <span className="tag">Node.js</span><span className="tag">OpenAI API</span><span className="tag">Supabase</span>
-                  </div>
-                  <div className="proj__foot">
-                    <a className="proj__link" href="/project?id=bottle-scanning">Read case study
-                      <svg className="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-      
-              <article className="proj">
-                <div className="proj__thumb" aria-hidden="true">
-                  <img className="proj__image" src="/images/projects/cvat-data-annotation.png" alt="" loading="lazy" />
-                </div>
-                <div className="proj__body">
-                  <div className="proj__meta"><span>Full-stack</span><span>2024</span></div>
-                  <h3 className="proj__title">CVAT Data Annotation</h3>
-                  <p className="proj__desc">A private image and video annotation platform that keeps datasets and labels together for an internal AI team.</p>
-                  <div className="tag-row">
-                    <span className="tag">React</span><span className="tag">Express</span><span className="tag">MongoDB</span>
-                  </div>
-                  <div className="proj__foot">
-                    <a className="proj__link" href="/project?id=data-annotation">Read case study
-                      <svg className="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-      
+              {["job-portal", "bottle-scanning", "data-annotation"].map((id) => {
+                const project = projects[id];
+
+                return (
+                  <article className="proj" key={id}>
+                    <div className="proj__thumb" aria-hidden="true">
+                      <img className="proj__image" src={project.image} alt="" loading="lazy" />
+                    </div>
+                    <div className="proj__body">
+                      <div className="proj__meta"><span>{project.category}</span></div>
+                      <h3 className="proj__title">{project.title}</h3>
+                      <p className="proj__desc">{project.description}</p>
+                      <div className="tag-row">
+                        {project.stack.slice(0, 3).map((technology) => (
+                          <span className="tag" key={technology}>{technology}</span>
+                        ))}
+                      </div>
+                      <div className="proj__foot">
+                        <a className="proj__link" href={`/project?id=${id}`}>Project details
+                          <svg className="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -300,61 +280,54 @@ export default function HomeContent() {
                 <li className="reveal">
                   <span className="idx" aria-hidden="true">02</span>
                   <div className="body">
-                    <h3>Game development</h3>
-                    <p>Create interactive browser game experiences with intuitive controls, engaging mechanics, and polished interfaces.</p>
-                  </div>
-                </li>
-                <li className="reveal">
-                  <span className="idx" aria-hidden="true">03</span>
-                  <div className="body">
                     <h3>Backend APIs</h3>
                     <p>Develop Node.js or Django APIs with authentication, validation, and maintainable database models.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">04</span>
+                  <span className="idx" aria-hidden="true">03</span>
                   <div className="body">
                     <h3>AI integration</h3>
                     <p>Connect AI services to useful product workflows, from LLM-powered features to image and video processing.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">05</span>
+                  <span className="idx" aria-hidden="true">04</span>
                   <div className="body">
                     <h3>Real-time applications</h3>
                     <p>Add live status, collaboration, and notifications with WebSockets or Django Channels.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">06</span>
+                  <span className="idx" aria-hidden="true">05</span>
                   <div className="body">
                     <h3>Computer vision workflows</h3>
                     <p>Build image and video tools, including camera-based inspection and data annotation experiences.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">07</span>
+                  <span className="idx" aria-hidden="true">06</span>
                   <div className="body">
                     <h3>Interface implementation</h3>
                     <p>Turn product designs into reusable, accessible React interfaces that work across screen sizes.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">08</span>
+                  <span className="idx" aria-hidden="true">07</span>
                   <div className="body">
                     <h3>E-commerce and content systems</h3>
                     <p>Create product browsing, checkout journeys, and content tools with a smooth responsive experience.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">09</span>
+                  <span className="idx" aria-hidden="true">08</span>
                   <div className="body">
                     <h3>Dashboards and data workflows</h3>
                     <p>Make operational data easier to use with role-aware dashboards and well-structured models.</p>
                   </div>
                 </li>
                 <li className="reveal">
-                  <span className="idx" aria-hidden="true">10</span>
+                  <span className="idx" aria-hidden="true">09</span>
                   <div className="body">
                     <h3>Deployment and ongoing support</h3>
                     <p>Prepare applications for cloud deployment and keep improving them as products grow.</p>
@@ -437,11 +410,11 @@ export default function HomeContent() {
                   <h3 className="tl-role">Full-Stack Developer</h3>
                   <p className="tl-org">XIS.ai</p>
                   <ul>
-                    <li>Build and maintain customer-facing features across a Next.js frontend and a Node.js API.</li>
-                    <li>Design database schemas and migrations for PostgreSQL-backed services.</li>
-                    <li>Implement JWT authentication and role-based access across internal tools.</li>
+                    <li>Built AI products with Next.js, TypeScript, React and Django.</li>
+                    <li>Implemented live features with WebSockets and Django Channels.</li>
+                    <li>Delivered a job portal, bottle-scanning system and private data-annotation tool.</li>
                   </ul>
-                  <div className="tag-row"><span className="tag">Next.js</span><span className="tag">Node.js</span><span className="tag">PostgreSQL</span></div>
+                  <div className="tag-row"><span className="tag">Next.js</span><span className="tag">Django</span><span className="tag">Django Channels</span></div>
                 </div>
               </div>
               <div className="tl-item">
@@ -450,10 +423,11 @@ export default function HomeContent() {
                   <h3 className="tl-role">Full-Stack Engineer</h3>
                   <p className="tl-org">X-Ray Lab</p>
                   <ul>
-                    <li>Delivered responsive React interfaces from design files, with a shared component library.</li>
-                    <li>Integrated REST APIs and handled loading, error and empty states properly.</li>
+                    <li>Delivered a dual-camera computer-vision inspection system for a German bottling factory.</li>
+                    <li>Built a Next.js/React frontend and Django backend with REST and WebSocket inference endpoints.</li>
+                    <li>Containerized services with Docker and deployed them to AWS EC2.</li>
                   </ul>
-                  <div className="tag-row"><span className="tag">React</span><span className="tag">TypeScript</span><span className="tag">Tailwind</span></div>
+                  <div className="tag-row"><span className="tag">Django</span><span className="tag">Computer Vision</span><span className="tag">AWS EC2</span></div>
                 </div>
               </div>
             </div>

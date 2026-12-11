@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { profileLinks } from "./profile-links";
 
 const links = [
   ["Home", "/", "index", "home"],
@@ -136,13 +137,13 @@ export default function SiteHeader() {
         </nav>
         <aside className="mobile-menu__socials" aria-label="Social profiles">
           <p className="mobile-menu__eyebrow">Connect</p>
-          <a className="mobile-menu__social-link mobile-menu__social-link--github" href="https://github.com/umar-dev01" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <a className="mobile-menu__social-link mobile-menu__social-link--github" href={profileLinks.github.href} target="_blank" rel="noreferrer" aria-label="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="12" fill="#F2B84B" />
               <path fill="#080808" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-1.9c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.24-5.1 5.52.4.35.76 1.04.76 2.1v2.83c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
             </svg>
           </a>
-          <a className="mobile-menu__social-link mobile-menu__social-link--linkedin" href="https://www.linkedin.com/in/umar-tech-dev" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <a className="mobile-menu__social-link mobile-menu__social-link--linkedin" href={profileLinks.linkedin.href} target="_blank" rel="noreferrer" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect width="24" height="24" rx="5" fill="#0A66C2" />
               <path fill="#fff" d="M6.4 8.7a1.65 1.65 0 1 0 0-3.3 1.65 1.65 0 0 0 0 3.3ZM5 10h2.8v9H5zm4.6 0h2.7v1.2h.04c.38-.72 1.3-1.48 2.68-1.48 2.86 0 3.39 1.88 3.39 4.33V19h-2.8v-4.39c0-1.05-.02-2.4-1.47-2.4-1.48 0-1.7 1.15-1.7 2.33V19H9.6z" />

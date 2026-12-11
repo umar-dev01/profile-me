@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { profileLinks } from "../profile-links";
 
 export default function ContactContent() {
   const [isSending, setIsSending] = useState(false);
@@ -75,14 +76,14 @@ export default function ContactContent() {
                     <span className="idx">in</span>
                     <div className="body">
                       <h3 style={{fontSize: "var(--t-base)"}}>LinkedIn</h3>
-                      <p><a href="https://www.linkedin.com/in/umar-tech-dev" target="_blank" rel="noopener" style={{color: "var(--accent)", fontWeight: "600"}}>linkedin.com/in/umar-tech-dev</a></p>
+                      <p><a href={profileLinks.linkedin.href} target="_blank" rel="noreferrer" style={{color: "var(--accent)", fontWeight: "600"}}>{profileLinks.linkedin.label}</a></p>
                     </div>
                   </li>
                   <li>
                     <span className="idx">gh</span>
                     <div className="body">
                       <h3 style={{fontSize: "var(--t-base)"}}>GitHub</h3>
-                      <p><a href="https://github.com/umar-dev01" target="_blank" rel="noopener" style={{color: "var(--accent)", fontWeight: "600"}}>github.com/umar-dev01</a></p>
+                      <p><a href={profileLinks.github.href} target="_blank" rel="noreferrer" style={{color: "var(--accent)", fontWeight: "600"}}>{profileLinks.github.label}</a></p>
                     </div>
                   </li>
                   <li>
@@ -94,10 +95,6 @@ export default function ContactContent() {
                   </li>
                 </ul>
       
-                <div className="callout mt-4">
-                  <strong>Response time:</strong> I usually reply within one working day.
-                  If it's urgent, say so in the subject line.
-                </div>
               </div>
       
               <div className="reveal">
