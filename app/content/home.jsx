@@ -1,5 +1,12 @@
 import projects from "../project-data";
 
+const buildCycle = [
+  { index: "01", name: "Build", description: "Turn a clear idea into focused, working software." },
+  { index: "02", name: "Test", description: "Challenge assumptions, check real flows, and catch edge cases." },
+  { index: "03", name: "Ship", description: "Put reliable work into the hands of real users." },
+  { index: "04", name: "Repeat", description: "Learn from what happens and raise the bar next time." },
+];
+
 const customSkillGlyphs = {
   api: (
     <>
@@ -65,9 +72,9 @@ export default function HomeContent() {
                 <p className="hero__status"><i aria-hidden="true"></i> Available for new work</p>
                 <h1>I build web products that hold up <em>in production</em>.</h1>
                 <p className="hero__lede">
-                  Full-stack web engineer shipping production applications across MERN,
-                  Next.js and Django — with real-time systems, computer vision and AI
-                  integrations built end to end.
+                  I don't compete with what already exists. I challenge what's possible.{" "}
+                  <strong>My work begins where conventional thinking ends</strong> —
+                  building technology that turns bold vision into undeniable reality.
                 </p>
                 <div className="hero__cta">
                   {/* From Uiverse.io by Navarog21 - https://uiverse.io/Navarog21/ordinary-rat-19 MIT License, Copyright (c) Navarog21 (Arkiweez) */}
@@ -139,8 +146,7 @@ export default function HomeContent() {
             </div>
           </div>
         </section>
-      
-        
+
         <section className="section section--rule capability-section">
           <div className="wrap">
             <div className="capability-intro">
@@ -214,12 +220,44 @@ export default function HomeContent() {
           </div>
         </section>
       
-        
+        <section className="section section--rule philosophy-section" aria-labelledby="philosophy-title">
+          <div className="wrap">
+            <div className="philosophy-intro">
+              <div>
+                <p className="sec-index">02 — How I work</p>
+                <h2 className="sec-title" id="philosophy-title">My philosophy is simple:</h2>
+              </div>
+              <p className="philosophy-intro__note">
+                Make the idea real. Prove it works. Put it to use. Then use what you learn to make the next cycle better.
+              </p>
+            </div>
+
+            <div className="philosophy-cycle reveal">
+              <ol className="philosophy-cycle__steps">
+                {buildCycle.map((step) => (
+                  <li className="philosophy-step" key={step.index}>
+                    <span className="philosophy-step__index">{step.index} <span aria-hidden="true">/ 04</span></span>
+                    <h3>{step.name}<span aria-hidden="true">.</span></h3>
+                    <p>{step.description}</p>
+                  </li>
+                ))}
+              </ol>
+              <div className="philosophy-cycle__feedback">
+                <svg viewBox="0 0 1000 60" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M990 5v8c0 18-15 32-34 32H44C25 45 10 31 10 13V5" />
+                  <path d="m2 13 8-8 8 8" />
+                </svg>
+                <span>IMPROVE <i aria-hidden="true">/</i> BUILD AGAIN</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="section section--sunk">
           <div className="wrap">
             <div className="flex-between reveal" style={{marginBottom: "clamp(2rem,4vw,3rem)", alignItems: "flex-end"}}>
               <div className="sec-head" style={{marginBottom: "0"}}>
-                <p className="sec-index">02 — Selected work</p>
+                <p className="sec-index">03 — Selected work</p>
                 <h2 className="sec-title">A few things I've built.</h2>
               </div>
               <a className="btn btn--ghost btn--sm" href="/projects">All projects</a>
@@ -261,7 +299,7 @@ export default function HomeContent() {
           <div className="wrap">
             <div className="split service-split">
               <div className="sticky-col service-intro">
-                <p className="sec-index">03 — Services</p>
+                <p className="sec-index">04 — Services</p>
                 <h2 className="sec-title" style={{marginTop: "0.75rem"}}>What I can help you build.</h2>
                 <p className="sec-lede" style={{marginTop: "1rem"}}>
                   From web and game experiences to AI, real-time products, and production-ready systems,
@@ -343,7 +381,7 @@ export default function HomeContent() {
           <div className="wrap">
             <div className="split">
               <div className="reveal">
-                <p className="sec-index">04 — Technical expertise</p>
+                <p className="sec-index">05 — Technical expertise</p>
                 <h2 className="sec-title" style={{marginTop: "0.75rem"}}>The stack I reach for, and why.</h2>
                 <p className="sec-lede" style={{marginTop: "1rem"}}>
                   I pick tools for the problem in front of me, but these are the ones I know
@@ -399,7 +437,7 @@ export default function HomeContent() {
         <section className="section section--rule">
           <div className="wrap">
             <div className="sec-head reveal">
-              <p className="sec-index">05 — Experience</p>
+              <p className="sec-index">06 — Experience</p>
               <h2 className="sec-title">Where I've done the work.</h2>
             </div>
       
@@ -439,7 +477,7 @@ export default function HomeContent() {
         
         <section className="section section--sunk">
           <div className="wrap wrap--narrow center reveal">
-            <p className="sec-index" style={{justifyContent: "center"}}>06 — Contact</p>
+            <p className="sec-index" style={{justifyContent: "center"}}>07 — Contact</p>
             <h2 className="sec-title" style={{margin: "0.75rem auto 1rem", maxWidth: "18ch"}}>Have something worth building?</h2>
             <p className="sec-lede" style={{margin: "0 auto 2rem", textAlign: "center"}}>
               I'm open to full-stack roles and focused project work. Tell me what you're

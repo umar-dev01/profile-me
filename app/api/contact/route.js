@@ -52,6 +52,7 @@ export async function POST(request) {
     CONTACT_FROM_EMAIL,
     CONTACT_TO_EMAIL
   } = process.env;
+  const fromEmail = CONTACT_FROM_EMAIL?.trim() || SMTP_USER?.trim() || "";
   const smtpPort = Number(process.env.SMTP_PORT);
   const secureSetting = process.env.SMTP_SECURE;
 
@@ -59,7 +60,7 @@ export async function POST(request) {
     !SMTP_HOST ||
     !SMTP_USER ||
     !SMTP_PASSWORD ||
-    !EMAIL_PATTERN.test(CONTACT_FROM_EMAIL || "") ||
+    !EMAIL_PATTERN.test(fromEmail) ||
     !EMAIL_PATTERN.test(CONTACT_TO_EMAIL || "") ||
     !Number.isInteger(smtpPort) ||
     smtpPort < 1 ||
@@ -87,7 +88,7 @@ export async function POST(request) {
     });
 
     await transport.sendMail({
-      from: { name: "Portfolio Contact Form", address: CONTACT_FROM_EMAIL },
+      from: { name: "Portfolio Contact Form", address: fromEmail },
       to: CONTACT_TO_EMAIL,
       replyTo: { name, address: email },
       subject: `Portfolio message: ${safeSubject || name}`.slice(0, 200),
