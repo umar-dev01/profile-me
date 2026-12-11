@@ -19,6 +19,11 @@ export default async function ProjectPage({ searchParams }) {
     notFound();
   }
 
+  const screenshots = [
+    { src: project.image, alt: project.imageAlt, caption: "Project overview" },
+    ...(project.detailImages || []),
+  ];
+
   return (
     <main id="main">
       <section className="pd-hero">
@@ -41,13 +46,17 @@ export default async function ProjectPage({ searchParams }) {
 
       <div className="wrap">
         <section className="pd-block">
-          <h2><span className="n">01</span> Project preview</h2>
-          <figure className="shot" style={{ margin: 0 }}>
-            <div className="shot__frame">
-              <img className="shot__image" src={project.image} alt={project.imageAlt} />
-            </div>
-            <figcaption className="shot__cap">{project.imageAlt}</figcaption>
-          </figure>
+          <h2><span className="n">01</span> Project screenshots</h2>
+          <div className={`shot-grid${screenshots.length === 1 ? " shot-grid--single" : ""}`}>
+            {screenshots.map((screenshot) => (
+              <figure className="shot" key={screenshot.src} style={{ margin: 0 }}>
+                <div className="shot__frame">
+                  <img className="shot__image" src={screenshot.src} alt={screenshot.alt} loading="lazy" />
+                </div>
+                <figcaption className="shot__cap">{screenshot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
         </section>
       </div>
     </main>

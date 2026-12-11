@@ -2252,6 +2252,9 @@ p:last-child {
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
+.shot-grid--single {
+  grid-template-columns: 1fr;
+}
 .resume-sheet {
   background: var(--paper-raised);
   border: 1px solid var(--line);

@@ -12,7 +12,7 @@ export const metadata = {
   },
   description: "Umar Fazal's portfolio: full-stack web development, real-time systems, and AI-powered products.",
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/favicon.png", type: "image/png", sizes: "768x768" }],
   },
 };
 

@@ -24,7 +24,7 @@ export default function ExperienceContent() {
                   <ul>
                     <li>Built AI-based web products with Next.js, TypeScript, React and Django.</li>
                     <li>Implemented live features with WebSockets and Django Channels.</li>
-                    <li>Worked on a live job portal, bottle-scanning system and private data-annotation tool.</li>
+                    <li>Worked on a live job portal, Walmart bakery product-scanning system and private data-annotation tool.</li>
                     <li>Designed clear, usable admin dashboards and production-facing workflows.</li>
                   </ul>
                   <div className="tag-row">

@@ -69,7 +69,7 @@ export default function ResumeContent() {
                 <ul>
                   <li>Built AI-based products with Next.js, TypeScript, React and Django.</li>
                   <li>Implemented live features with WebSockets and Django Channels.</li>
-                  <li>Delivered a job portal, bottle-scanning system and private data-annotation tool.</li>
+                  <li>Delivered a job portal, Walmart bakery product-scanning system and private data-annotation tool.</li>
                   <li>Built clear, usable admin dashboards and product workflows.</li>
                 </ul>
               </div>
@@ -117,9 +117,10 @@ export default function ResumeContent() {
               </div>
               <div className="resume-item">
                 <div className="resume-item__top">
-                  <strong>Frosch Bottle Scanning System</strong>
+                  <strong>Walmart Bakery Product Scanning System</strong>
                   <span>Django Channels · Docker · Computer Vision</span>
                 </div>
+                <p>Product-specific camera calibration, capture and model workflows for bakery items.</p>
               </div>
       
               <p className="small muted mt-4" style={{borderTop: "1px solid var(--line)", paddingTop: "1rem"}}>

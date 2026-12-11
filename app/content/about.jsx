@@ -31,8 +31,8 @@ export default function AboutContent() {
                   Today I work across <strong>Next.js, React and TypeScript</strong> on the
                   frontend and <strong>Django or Node.js</strong> behind it, with
                   <strong>PostgreSQL or MongoDB</strong> underneath. My recent work includes
-                  live job-portal systems, Django Channels features, a bottle-scanning
-                  computer-vision pipeline and private data-annotation tooling.
+                  live job-portal systems, Django Channels features, a Walmart bakery
+                  computer-vision system and private data-annotation tooling.
                 </p>
                 <p>
                   I'm self-directed and I like small teams where the distance between a

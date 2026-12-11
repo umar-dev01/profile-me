@@ -264,7 +264,7 @@ export default function HomeContent() {
             </div>
       
             <div className="proj-grid reveal">
-              {["job-portal", "bottle-scanning", "data-annotation"].map((id) => {
+              {["job-portal", "walmart-bakery-scanning", "data-annotation"].map((id) => {
                 const project = projects[id];
 
                 return (
@@ -450,7 +450,7 @@ export default function HomeContent() {
                   <ul>
                     <li>Built AI products with Next.js, TypeScript, React and Django.</li>
                     <li>Implemented live features with WebSockets and Django Channels.</li>
-                    <li>Delivered a job portal, bottle-scanning system and private data-annotation tool.</li>
+                    <li>Delivered a job portal, Walmart bakery product-scanning system and private data-annotation tool.</li>
                   </ul>
                   <div className="tag-row"><span className="tag">Next.js</span><span className="tag">Django</span><span className="tag">Django Channels</span></div>
                 </div>
