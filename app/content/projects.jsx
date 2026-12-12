@@ -1,4 +1,5 @@
 import projects from "../project-data";
+import Image from "next/image";
 
 export default function ProjectsContent() {
   return (
@@ -26,7 +27,7 @@ export default function ProjectsContent() {
             {Object.entries(projects).map(([id, project]) => (
               <article className="proj" data-category={project.filter} key={id}>
                 <div className="proj__thumb" aria-hidden="true">
-                  <img className="proj__image" src={project.image} alt="" loading="lazy" />
+                  <Image className="proj__image" src={project.image} alt="" fill sizes="(max-width: 700px) 100vw, 50vw" />
                 </div>
                 <div className="proj__body">
                   <div className="proj__meta"><span>{project.category}</span></div>

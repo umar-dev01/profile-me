@@ -10,7 +10,7 @@ export default function SmoothScroll() {
       autoRaf: true,
       prevent: (node) =>
         node instanceof Element && node.closest(".mobile-menu.is-open") !== null,
-      respectReducedMotion: false,
+      respectReducedMotion: true,
       smoothWheel: true,
       syncTouch: false,
     });

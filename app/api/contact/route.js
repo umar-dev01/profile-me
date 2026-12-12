@@ -4,13 +4,55 @@ import { NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_REQUEST_BYTES = 16 * 1024;
+
+async function readJsonBody(request) {
+  if (!request.body) throw new SyntaxError("Request body is empty.");
+
+  const reader = request.body.getReader();
+  const chunks = [];
+  let byteLength = 0;
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      byteLength += value.byteLength;
+      if (byteLength > MAX_REQUEST_BYTES) {
+        await reader.cancel();
+        throw new RangeError("Request body is too large.");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(byteLength);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
 
 export async function POST(request) {
   let payload;
 
+  const contentLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+    return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+  }
+
   try {
-    payload = await request.json();
-  } catch {
+    payload = await readJsonBody(request);
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return NextResponse.json({ error: "Request body is too large." }, { status: 413 });
+    }
     return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
   }
 
@@ -81,6 +123,9 @@ export async function POST(request) {
       port: smtpPort,
       secure: secureSetting === "true",
       requireTLS: secureSetting === "false",
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 20_000,
       auth: {
         user: SMTP_USER,
         pass: SMTP_PASSWORD

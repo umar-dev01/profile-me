@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import projects from "../project-data";
 
 export async function generateMetadata({ searchParams }) {
@@ -51,7 +52,7 @@ export default async function ProjectPage({ searchParams }) {
             {screenshots.map((screenshot) => (
               <figure className="shot" key={screenshot.src} style={{ margin: 0 }}>
                 <div className="shot__frame">
-                  <img className="shot__image" src={screenshot.src} alt={screenshot.alt} loading="lazy" />
+                  <Image className="shot__image" src={screenshot.src} alt={screenshot.alt} fill sizes="(max-width: 700px) 100vw, 50vw" />
                 </div>
                 <figcaption className="shot__cap">{screenshot.caption}</figcaption>
               </figure>

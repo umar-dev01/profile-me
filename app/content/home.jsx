@@ -1,4 +1,5 @@
 import projects from "../project-data";
+import Image from "next/image";
 
 const buildCycle = [
   { index: "01", name: "Build", description: "Turn a clear idea into focused, working software." },
@@ -93,7 +94,7 @@ export default function HomeContent() {
       
               <div className="hero__profile">
                 <figure className="hero__portrait">
-                  <img src="/images/profile%20picture.png" alt="Portrait of Umar Fazal" width="674" height="674" fetchPriority="high" />
+                  <Image src="/images/profile%20picture.png" alt="Portrait of Umar Fazal" width={674} height={674} priority sizes="(max-width: 768px) 100vw, 416px" />
                 </figure>
                 <aside className="hero__aside" aria-label="At a glance">
                   <dl>
@@ -266,7 +267,7 @@ export default function HomeContent() {
                 return (
                   <article className="proj" key={id}>
                     <div className="proj__thumb" aria-hidden="true">
-                      <img className="proj__image" src={project.image} alt="" loading="lazy" />
+                      <Image className="proj__image" src={project.image} alt="" fill sizes="(max-width: 700px) 100vw, 33vw" />
                     </div>
                     <div className="proj__body">
                       <div className="proj__meta"><span>{project.category}</span></div>
