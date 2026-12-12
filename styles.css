@@ -1766,14 +1766,16 @@ p:last-child {
   stroke: none;
 }
 .skill-list__icon--pair {
-  grid-auto-flow: column;
-  grid-auto-columns: min-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   gap: .08rem;
 }
 .skill-list__icon--pair img,
 .skill-list__icon--pair .skill-list__git-mark {
   width: .88rem;
   height: .88rem;
+  flex: none;
 }
 .home-tech .skill-list li:hover .skill-list__icon {
   transform: scale(1.06);
